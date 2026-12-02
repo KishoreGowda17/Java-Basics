@@ -1,26 +1,76 @@
 public class Stack {
+    int size;
+    int top;
+    int[] stack;
 
-    private int top = -1;
-    private int size = 0;
-    private int values[];
-
-    public void Stack(int sizeOfStack) {
-        this.values = new int[sizeOfStack];
-        this.size = sizeOfStack;
+    Stack(int size) {
+        this.size = size;
+        this.top = -1;
+        stack = new int[size]; // array created
     }
 
-    public void push(int value) {
-        this.top++;
-        this.values[this.top] = value;
+    boolean isEmpty() {
+        return top == -1;
     }
 
-    public int peek() {
-        return this.values[this.top];
+    boolean isFull() {
+        return top == size - 1;
     }
 
-    public int pop(){
-        int index = this.top;
-        this.top--;
-        return this.values[index];
+    void push(int value) {
+        if (isFull()) {
+            System.out.println("Stack Overflow");
+            return;
+        }
+        top++;
+        stack[top] = value;
+
+        System.out.println(value + " inserted into Stack");
+
     }
+
+    int pop() {
+        if (isEmpty()) {
+            System.out.println("Stack is Empty");
+            return -1;
+        }
+        int value = stack[top];
+        top--;
+        return value;
+    }
+
+    int stackTop() {
+        if (isEmpty()) {
+            System.out.println("Stack is Empty");
+            return -1;
+        }
+        return stack[top];
+    }
+
+    int peek(int position) {
+        if (isEmpty()) {
+            System.out.println("Stack is Empty");
+            return -1;
+        }
+        int index = top - position + 1;
+        if (index < 0 || index > top) {
+            System.out.println("Invalid Position");
+            return -1;
+        }
+        return stack[index];
+    }
+
+    void display() {
+        if (isEmpty()) {
+            System.out.println("Stack is Empty");
+            return;
+        }
+
+        System.out.println("Stack Elements");
+
+        for (int i = top; i >= 0; i--) {
+            System.out.println(stack[i]);
+        }
+    }
+
 }

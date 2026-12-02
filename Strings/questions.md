@@ -9,3 +9,10 @@
 5. remove extra spaces
 
 6. count words in a string
+
+
+# 23/11/26
+
+* anagram -> small letter a -> z use hashtable
+* silent  tensil 
+v
